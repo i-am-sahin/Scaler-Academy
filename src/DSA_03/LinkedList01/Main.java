@@ -125,6 +125,65 @@ public class Main {
         }
 
 
+        // Testing reverseLinkedList()
+        System.out.println("\n========== Testing reverseLinkedList() ==========");
+
+// Test 1: Reverse a normal list
+        System.out.println("\nTest 1: Reverse a normal list:");
+        Node head3 = new Node(10);
+        temp = head3;
+        temp.next = new Node(20);
+        temp = temp.next;
+        temp.next = new Node(30);
+        temp = temp.next;
+        temp.next = new Node(40);
+        temp = temp.next;
+        temp.next = new Node(50);
+
+        System.out.println("Original list:");
+        printLinkedList(head3);
+
+        System.out.println("After reversal:");
+        head3 = operations.reverseLinkedList(head3);
+        printLinkedList(head3);
+
+// Test 2: Reverse the already reversed list (should be back to original order)
+        System.out.println("\nTest 2: Reverse the reversed list:");
+        head3 = operations.reverseLinkedList(head3);
+        printLinkedList(head3);
+
+// Test 3: Reverse a single node list
+        System.out.println("\nTest 3: Reverse a single node list:");
+        Node singleNode2 = new Node(99);
+        System.out.println("Original list:");
+        printLinkedList(singleNode2);
+
+        System.out.println("After reversal:");
+        singleNode2 = operations.reverseLinkedList(singleNode2);
+        printLinkedList(singleNode2);
+
+// Test 4: Reverse a two-node list
+        System.out.println("\nTest 4: Reverse a two-node list:");
+        Node twoNode = new Node(100);
+        twoNode.next = new Node(200);
+        System.out.println("Original list:");
+        printLinkedList(twoNode);
+
+        System.out.println("After reversal:");
+        twoNode = operations.reverseLinkedList(twoNode);
+        printLinkedList(twoNode);
+
+// Test 5: Reverse a null list
+        System.out.println("\nTest 5: Reverse a null list:");
+        Node nullHead3 = null;
+        nullHead3 = operations.reverseLinkedList(nullHead3);
+        if(nullHead3 == null) {
+            System.out.println("List is null (no error)");
+        } else {
+            printLinkedList(nullHead3);
+        }
+
+
 
 
 
