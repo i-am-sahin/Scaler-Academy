@@ -185,6 +185,91 @@ public class Main {
 
 
 
+        // Testing middleOfTheLinkedList()
+        System.out.println("\n========== Testing middleOfTheLinkedList() ==========");
+
+// Test 1: Find middle of odd-length list (5 nodes)
+        System.out.println("\nTest 1: Find middle of odd-length list (5 nodes):");
+        Node head4 = new Node(10);
+        temp = head4;
+        temp.next = new Node(20);
+        temp = temp.next;
+        temp.next = new Node(30);
+        temp = temp.next;
+        temp.next = new Node(40);
+        temp = temp.next;
+        temp.next = new Node(50);
+
+        System.out.println("List:");
+        printLinkedList(head4);
+        Node middle = MiddleOfTheLinkedList.middleOfTheLinkedList(head4);
+        System.out.println("Middle node value: " + middle.val);
+
+// Test 2: Find middle of even-length list (4 nodes)
+        System.out.println("\nTest 2: Find middle of even-length list (4 nodes):");
+        Node head5 = new Node(10);
+        temp = head5;
+        temp.next = new Node(20);
+        temp = temp.next;
+        temp.next = new Node(30);
+        temp = temp.next;
+        temp.next = new Node(40);
+
+        System.out.println("List:");
+        printLinkedList(head5);
+        middle = MiddleOfTheLinkedList.middleOfTheLinkedList(head5);
+        System.out.println("Middle node value: " + middle.val);
+
+// Test 3: Find middle of single node list
+        System.out.println("\nTest 3: Find middle of single node list:");
+        Node singleNode3 = new Node(100);
+        System.out.println("List:");
+        printLinkedList(singleNode3);
+        middle = MiddleOfTheLinkedList.middleOfTheLinkedList(singleNode3);
+        System.out.println("Middle node value: " + middle.val);
+
+// Test 4: Find middle of two-node list
+        System.out.println("\nTest 4: Find middle of two-node list:");
+        Node twoNode2 = new Node(50);
+        twoNode2.next = new Node(60);
+        System.out.println("List:");
+        printLinkedList(twoNode2);
+        middle = MiddleOfTheLinkedList.middleOfTheLinkedList(twoNode2);
+        System.out.println("Middle node value: " + middle.val);
+
+// Test 5: Find middle of three-node list
+        System.out.println("\nTest 5: Find middle of three-node list:");
+        Node threeNode = new Node(1);
+        threeNode.next = new Node(2);
+        threeNode.next.next = new Node(3);
+        System.out.println("List:");
+        printLinkedList(threeNode);
+        middle = MiddleOfTheLinkedList.middleOfTheLinkedList(threeNode);
+        System.out.println("Middle node value: " + middle.val);
+
+// Test 6: Find middle of null list
+        System.out.println("\nTest 6: Find middle of null list:");
+        Node nullHead4 = null;
+        middle = MiddleOfTheLinkedList.middleOfTheLinkedList(nullHead4);
+        if(middle == null) {
+            System.out.println("List is null - returns null");
+        } else {
+            System.out.println("Middle node value: " + middle.val);
+        }
+
+// Test 7: Find middle of large list (10 nodes)
+        System.out.println("\nTest 7: Find middle of large list (10 nodes):");
+        Node head6 = new Node(1);
+        temp = head6;
+        for(int i = 2; i <= 10; i++) {
+            temp.next = new Node(i);
+            temp = temp.next;
+        }
+        System.out.println("List:");
+        printLinkedList(head6);
+        middle = MiddleOfTheLinkedList.middleOfTheLinkedList(head6);
+        System.out.println("Middle node value: " + middle.val);
+
 
 
 
