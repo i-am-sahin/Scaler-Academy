@@ -96,17 +96,17 @@ public class TowerOfHanoi {
         }
 
 
-        // ek disk koo source main chor ker n-1 disk koo helper main dal dungea
+        // ek disk koo source Main chor ker n-1 disk koo helper Main dal dungea
         solve(disk - 1,source, 6 - source - destination);
 
 
-        //ek joo disk bacha hua tha source main usko Destination main daii dungea
+        //ek joo disk bacha hua tha source Main usko Destination Main daii dungea
         ArrayList<Integer> move = new ArrayList<>();
         move.add(disk);
         move.add(source);
         move.add(destination);
         ans.add(new ArrayList<>(move));
-        // n-1 disk abb helper sea Destination main dal dungea
+        // n-1 disk abb helper sea Destination Main dal dungea
         solve(disk - 1, 6 - source - destination,destination);
     }
     //1 + 2 + 3 = 6;
