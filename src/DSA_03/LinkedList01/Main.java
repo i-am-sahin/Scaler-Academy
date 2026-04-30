@@ -68,6 +68,62 @@ public class Main {
         System.out.println("After inserting 999 into null list:");
         printLinkedList(nullHead);
 
+        // Testing deleteNode()
+        System.out.println("\n========== Testing deleteNode() ==========");
+
+// Create a fresh linked list for deletion tests
+        Node head2 = new Node(10);
+        temp = head2;
+        temp.next = new Node(20);
+        temp = temp.next;
+        temp.next = new Node(30);
+        temp = temp.next;
+        temp.next = new Node(40);
+        temp = temp.next;
+        temp.next = new Node(50);
+
+        System.out.println("Original list:");
+        printLinkedList(head2);
+
+// Test 1: Delete at position 0 (delete head)
+        System.out.println("\nTest 1: Delete at position 0 (head):");
+        head2 = operations.deleteNode(head2, 0);
+        printLinkedList(head2);
+
+// Test 2: Delete at position 1 (middle)
+        System.out.println("\nTest 2: Delete at position 1 (middle):");
+        head2 = operations.deleteNode(head2, 1);
+        printLinkedList(head2);
+
+// Test 3: Delete at position 2 (another middle)
+        System.out.println("\nTest 3: Delete at position 2:");
+        head2 = operations.deleteNode(head2, 2);
+        printLinkedList(head2);
+
+// Test 4: Delete at last position
+        System.out.println("\nTest 4: Delete at last position:");
+        head2 = operations.deleteNode(head2, 1);
+        printLinkedList(head2);
+
+// Test 5: Delete from single node list
+        System.out.println("\nTest 5: Delete from single node list:");
+        Node singleNode = new Node(100);
+        singleNode = operations.deleteNode(singleNode, 0);
+        if(singleNode == null) {
+            System.out.println("List is now empty (null)");
+        } else {
+            printLinkedList(singleNode);
+        }
+
+// Test 6: Delete from null list
+        System.out.println("\nTest 6: Delete from null list:");
+        Node nullHead2 = null;
+        try {
+            nullHead2 = operations.deleteNode(nullHead2, 0);
+        } catch (NullPointerException e) {
+            System.out.println("ERROR: NullPointerException - deleteNode doesn't handle null head!");
+        }
+
 
 
 

@@ -2,7 +2,7 @@ package DSA_03.LinkedList01;
 
 public class Operations {
     /*
-    * • Insert a mode in the linked list
+    * • Insert a node in the linked list
             Given a head node of linked list and B and C
             Create a new node with value B and Insent at Position C.
             and return the head node of
@@ -20,6 +20,28 @@ public class Operations {
         }
         nn.next = t.next;
         t.next = nn;
+        return head;
+    }
+
+    /*
+    Given head node of a linkedlist and int B, delete node at position B.
+    */
+    Node deleteNode(Node head, int b){
+        if(head == null|| b == 0){
+            if(head == null)return null;
+            return head.next;
+        }
+        Node t = head;
+        for(int i = 0; i < b-1; i++){
+            t = t.next;
+        }
+        if(t.next != null){
+            t.next = t.next.next;
+        }
+
+        else{
+            t.next = null;
+        }
         return head;
     }
 }
