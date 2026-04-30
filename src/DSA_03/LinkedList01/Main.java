@@ -42,6 +42,32 @@ public class Main {
         int size = SizeOfLinkedList.sizeOfLinkedList(head);
         System.out.println(size);
 
+        //Checking insertNode()
+        Operations operations = new Operations();
+
+
+// Test 1: Insert at position 0 (beginning)
+        head = operations.insertNode(head, 100, 0);
+        System.out.println("After inserting 100 at position 0:");
+        printLinkedList(head);
+
+// Test 2: Insert at position 2 (middle)
+        head = operations.insertNode(head, 200, 2);
+        System.out.println("After inserting 200 at position 2:");
+        printLinkedList(head);
+
+// Test 3: Insert at the end
+        head = operations.insertNode(head, 300, size + 1);
+        System.out.println("After inserting 300 at the end:");
+        printLinkedList(head);
+
+        // Test with null linked list
+        System.out.println("\nTesting with NULL linked list:");
+        Node nullHead = null;
+        nullHead = operations.insertNode(nullHead, 999, 0);
+        System.out.println("After inserting 999 into null list:");
+        printLinkedList(nullHead);
+
 
 
 
