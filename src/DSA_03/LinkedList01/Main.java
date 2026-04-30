@@ -38,6 +38,9 @@ public class Main {
 
         temp.next = new Node(57); // Ad 6
         printLinkedList(head);
+//        SizeOfLinkedList sizeOfLinkedList = new SizeOfLinkedList();
+        int size = SizeOfLinkedList.sizeOfLinkedList(head);
+        System.out.println(size);
 
 
 
