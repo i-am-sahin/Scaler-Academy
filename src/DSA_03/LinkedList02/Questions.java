@@ -4,6 +4,7 @@ import DSA_03.LinkedList01.MiddleOfTheLinkedList;
 import DSA_03.LinkedList01.Node;
 import DSA_03.LinkedList01.Operations;
 
+import java.util.HashSet;
 
 
 public class Questions {
@@ -91,8 +92,25 @@ public class Questions {
             left = t1;
             right = t2;
         }
-
-
     return h;
+    }
+
+    /*
+    LinkedList Cycle Detection
+    Approach 1 : Using HashSet
+     */
+    public boolean hasCycle(Node head){
+        if(head == null){
+            return false;
+        }
+        HashSet<Node> set = new HashSet<Node>();
+        while (head != null){
+            if(set.contains(head)){
+                return true;
+            }
+            set.add(head);
+            head = head.next;
+        }
+        return false;
     }
 }
