@@ -49,7 +49,7 @@ public class Operations {
     Reverse the linked list. return the head node of the reversed linked list.
         Note: no extra space and no node-data modification
      */
-    Node reverseLinkedList(Node head){
+    public static Node reverseLinkedList(Node head){
         Node rh = null;
         while (head != null){
             Node t = head;
