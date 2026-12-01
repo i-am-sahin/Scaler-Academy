@@ -84,6 +84,40 @@ public class CycleLinkedList {
             System.out.println();
         }
     }
+    Node intersectionOfTwoLinkedList(Node headA, Node headB){
+
+
+        if(headA == null){
+            return headB;
+        }
+        if (headB == null){
+            return headA;
+        }
+        Node p1 = headA;
+        int l1 = 0, l2 = 0;
+        Node p2 = headB;
+        while (p1.next != null){
+            l1++;
+            p1 = p1.next;
+        }
+        while (p2.next != null) {
+            l2++;
+            p2 = p2.next;
+        }
+        if(l1 > l2){
+            p1.next = headB;
+            Node ans =  findStartOfTheCycle(headA);
+            p1.next = null;
+            return ans;
+        }else {
+            p2.next = headA;
+            Node ans = findStartOfTheCycle(headB);
+            p2.next = null;
+            return ans;
+        }
+
+
+    }
 
     public static void main(String[] args) {
         CycleLinkedList tester = new CycleLinkedList();
@@ -144,5 +178,7 @@ public class CycleLinkedList {
         System.out.println("Cycle starts at: " + tester.findStartOfTheCycle(empty));
         tester.breakTheCycle(empty);
         printList("List", empty);
+
+
     }
 }
